@@ -1,0 +1,13 @@
+{
+  "name": "wwatch-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Poll a JSON-RPC endpoint and log balance deltas for one address.",
+  "author": "Ethan E.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/watch.test.ts"
+  }
+}
