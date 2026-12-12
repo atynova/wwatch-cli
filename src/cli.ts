@@ -11,6 +11,7 @@ export interface CliOptions {
   count: number;
   decimals: number;
   csvPath: string | null;
+  quiet: boolean;
   help: boolean;
 }
 
@@ -22,6 +23,7 @@ export const USAGE = [
   "  --count <n>        number of polls before exit (default 5)",
   "  --decimals <n>     display precision for ether values (default 18)",
   "  --csv <path>       write the delta log to a CSV file",
+  "  --quiet            only print rows where the balance changed",
   "  --help             show this message",
 ].join("\n");
 
@@ -49,6 +51,7 @@ export function parseArgs(argv: string[]): CliOptions {
     count: 5,
     decimals: 18,
     csvPath: null,
+    quiet: false,
     help: false,
   };
 
@@ -56,6 +59,10 @@ export function parseArgs(argv: string[]): CliOptions {
     const arg = argv[index];
     if (arg === "--help" || arg === "-h") {
       options.help = true;
+      continue;
+    }
+    if (arg === "--quiet") {
+      options.quiet = true;
       continue;
     }
     if (arg === "--rpc") {
@@ -113,6 +120,9 @@ export async function main(argv: string[]): Promise<number> {
     url: options.rpc,
     intervalMs: options.intervalMs,
     onSample: (sample) => {
+      if (options.quiet) {
+        return;
+      }
       console.log(`balance ${formatWei(sample.wei, options.decimals)} (${sample.wei} wei)`);
     },
     onDelta: (row) => {
